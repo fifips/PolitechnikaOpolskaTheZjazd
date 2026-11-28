@@ -3,6 +3,7 @@ using UnityEngine;
 public class CarControls : MonoBehaviour
 {
     [Header("Movement")]
+    public bool canControl = true; //oliwka
     public float acceleration = 5f;
     public float maxSpeed = 8f;
     public float braking = 8f;
@@ -22,6 +23,8 @@ public class CarControls : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!canControl)
+            return;
         float moveInput = Input.GetAxisRaw("Vertical");
         float turnInput = Input.GetAxisRaw("Horizontal");
 
