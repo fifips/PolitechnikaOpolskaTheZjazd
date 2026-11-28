@@ -1,24 +1,24 @@
+using System.Collections.Generic;
 
 using UnityEngine;
 
 public class ParkingTransition : MonoBehaviour
 {
-    [Header("Obiekty")]
+    [Header("Samochód")]
     [SerializeField] private CarControls carControls;
+    [SerializeField] private Rigidbody2D carRigidbody;
+
+    [Header("Gracz")]
     [SerializeField] private GameObject player;
     [SerializeField] private PlayerControls playerControls;
-    [SerializeField] private CameraFollowCar cameraFollow;
 
-    [Header("Pozycja gracza wzglêdem samochodu")]
+    [Header("Kamera")]
+    [SerializeField] private CameraFollow cameraFollow;
+
+    [Header("Pozycja gracza")]
     [SerializeField] private Vector2 playerOffset = new Vector2(1.5f, 0f);
 
     private bool transitionCompleted = false;
-
-    void Start()
-    {
-        if (player != null)
-            player.SetActive(false);
-    }
 
     public void OnParkingCompleted()
     {
@@ -27,31 +27,42 @@ public class ParkingTransition : MonoBehaviour
 
         transitionCompleted = true;
 
-        // Zatrzymanie samochodu
-        carControls.StopImmediately();
+        // 1. Wy³¹czenie sterowania samochodem
+        //carControls.StopImmediately();
         carControls.canControl = false;
 
-        // Ustawienie pozycji gracza obok samochodu
-        Vector3 spawnPosition = transform.TransformPoint(
-            new Vector3(playerOffset.x, playerOffset.y, 0f)
-        );
+        // Zamro¿enie samochodu
+        carRigidbody.linearVelocity = Vector2.zero;
+        carRigidbody.angularVelocity = 0f;
 
-        player.transform.position = spawnPosition;
+        carRigidbody.bodyType = RigidbodyType2D.Static;
 
-        // Wyzerowanie prêdkoœci gracza
-        Rigidbody2D playerRb = player.GetComponent<Rigidbody2D>();
+        // 2. Od³¹czenie gracza od samochodu,
+        // jeœli by³ jego dzieckiem
+        player.transform.SetParent(null, true);
 
-        if (playerRb != null)
+        // 3. Ustawienie gracza obok samochodu
+        player.transform.position =
+            carControls.transform.position +
+            carControls.transform.right * playerOffset.x +
+            carControls.transform.up * playerOffset.y;
+
+        // 4. Aktywacja gracza
+        player.SetActive(true);
+
+        // 5. Wyzerowanie fizyki gracza
+        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+
+        if (rb != null)
         {
-            playerRb.linearVelocity = Vector2.zero;
-            playerRb.angularVelocity = 0f;
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
         }
 
-        // Aktywacja postaci i jej sterowania
-        player.SetActive(true);
+        // 6. W³¹czenie sterowania postaci¹
         playerControls.enabled = true;
 
-        // Prze³¹czenie kamery
+        // 7. Przeniesienie kamery na gracza
         cameraFollow.target = player.transform;
 
         Debug.Log("Prze³¹czono sterowanie na gracza.");
