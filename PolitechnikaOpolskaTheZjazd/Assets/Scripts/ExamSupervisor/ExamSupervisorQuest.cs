@@ -24,17 +24,42 @@ namespace TheZjazd.ExamSupervisor
 
         ExamSession _session;
         bool _showingResult;
+        // Values from before the summary froze the game, restored when it closes.
+        float _savedTimeScale = 1f;
+        bool _savedInputEnabled = true;
 
         public event Action<ExamResult> Finished;
+        /// <summary>The summary was closed and the player can move again (e.g. the lecturer NPC comes back).</summary>
+        public event Action ResultClosed;
         public bool IsRunning => _session != null && _session.State == ExamState.Running;
         IEctsWallet Wallet => walletBehaviour;
 
         void OnEnable() { if (player != null) player.Interacted += OnPlayerInteracted; }
-        void OnDisable() { if (player != null) player.Interacted -= OnPlayerInteracted; }
+
+        void OnDisable()
+        {
+            if (player != null) player.Interacted -= OnPlayerInteracted;
+            // Don't leave the game frozen if the quest is removed while the summary is shown.
+            if (_showingResult) Time.timeScale = _savedTimeScale;
+        }
 
         void Start()
         {
+            // Students sit at their desks from the start, not only during the exam.
+            SeatStudents();
             if (startOnPlay) StartExam();
+        }
+
+        // Creates the students if they aren't there yet; otherwise just clears any cheating marker.
+        // The same students are reused before, during and after the exam.
+        void SeatStudents()
+        {
+            if (classroom.Students.Count != config.studentCount)
+            {
+                classroom.Build(config.studentCount);
+                return;
+            }
+            foreach (var student in classroom.Students) student.SetCheating(false);
         }
 
         // E pressed by the player: hits a student during the exam, closes the summary afterwards.
@@ -48,7 +73,7 @@ namespace TheZjazd.ExamSupervisor
         public void StartExam()
         {
             if (IsRunning) return;
-            classroom.Build(config.studentCount);
+            SeatStudents();
             _session = new ExamSession(config, new System.Random());
             _session.CheaterStarted += id => classroom.Get(id)?.SetCheating(true);
             _session.CheaterCaught += id => { var s = classroom.Get(id); s?.SetCheating(false); s?.PlayHit(); };
@@ -96,7 +121,11 @@ namespace TheZjazd.ExamSupervisor
         void OnFinished(ExamResult r)
         {
             Wallet.AddEcts(r.Ects);
+            // The summary freezes the whole game; E still works because Update keeps running.
+            _savedInputEnabled = player.InputEnabled;
+            _savedTimeScale = Time.timeScale;
             player.InputEnabled = false;
+            Time.timeScale = 0f;
             _showingResult = true;
             ui.ShowResult($"Koniec egzaminu\nZdobyte ECTS: {r.Ects:0.0}\nPrzyłapani: {r.Caught}  Spóźnienia: {r.Missed}  Pomyłki: {r.WrongHits}\n\n[E] zamknij");
             Finished?.Invoke(r);
@@ -106,10 +135,13 @@ namespace TheZjazd.ExamSupervisor
         {
             _showingResult = false;
             ui.HideResult();
-            classroom.Clear();
+            // Students stay seated after the exam; only the "!" of an unfinished cheater is cleared.
+            SeatStudents();
             player.transform.position = classroomExit.position;
-            player.InputEnabled = true;
+            player.InputEnabled = _savedInputEnabled;
+            Time.timeScale = _savedTimeScale;
             _session = null;
+            ResultClosed?.Invoke();
         }
 
         void RefreshHud()

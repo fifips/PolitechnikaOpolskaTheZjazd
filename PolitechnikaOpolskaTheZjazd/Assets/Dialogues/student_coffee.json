@@ -1,0 +1,16 @@
+{
+    "speaker": "Studentka",
+    "conversations": [
+        {
+            "lines": [
+                "Hej, mam ważne pytanie.",
+                "Masz może kawę na zbyciu?"
+            ],
+            "answers": [
+                { "id": "give_coffee", "text": "Tak, proszę.", "replyLines": ["Ratujesz mi życie!", "Teraz przetrwam do końca wykładu."] },
+                { "id": "no_coffee", "text": "Niestety nie mam." },
+                { "id": "brag_exam", "text": "Nie, ale mam za sobą pilnowanie egzaminu!", "condition": "exam_supervision", "replyLines": ["Wow, to Ty?! Szacunek."] }
+            ]
+        }
+    ]
+}

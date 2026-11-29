@@ -1,0 +1,23 @@
+{
+    "speaker": "Prowadzący",
+    "conversations": [
+        {
+            "condition": "!exam_supervision",
+            "lines": [
+                "Dzień dobry. Dobrze, że jesteś.",
+                "Muszę na chwilę wyjść. Popilnujesz mojego egzaminu?"
+            ],
+            "answers": [
+                { "id": "accept", "text": "Jasne, popilnuję.", "replyLines": ["Świetnie! Łap każdego, kto ściąga."] },
+                { "id": "decline", "text": "Nie, przepraszam." }
+            ]
+        },
+        {
+            "condition": "exam_supervision",
+            "lines": [
+                "Dziękuję za pilnowanie egzaminu.",
+                "Na dziś to wszystko, nie potrzebuję już pomocy."
+            ]
+        }
+    ]
+}
