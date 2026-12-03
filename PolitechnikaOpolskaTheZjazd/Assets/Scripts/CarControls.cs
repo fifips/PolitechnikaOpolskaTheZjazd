@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class CarControls : MonoBehaviour
 {
+    // Ustawiane przez ParkingTransition po zaparkowaniu.
+    public bool CanControl { get; set; } = true;
+
     [Header("Movement")]
-    public bool canControl = true; //oliwka
     public float acceleration = 5f;
     public float maxSpeed = 8f;
     public float braking = 8f;
