@@ -23,7 +23,7 @@ public class CarControls : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!canControl)
+        if (!CanControl)
             return;
         float moveInput = Input.GetAxisRaw("Vertical");
         float turnInput = Input.GetAxisRaw("Horizontal");
