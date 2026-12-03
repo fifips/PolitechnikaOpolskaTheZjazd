@@ -1,4 +1,6 @@
 using System.IO;
+using TheZjazd.Dialogue;
+using TheZjazd.Dialogue.EditorTools;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -24,6 +26,7 @@ namespace TheZjazd.ExamSupervisor.EditorTools
         {
             RulerSpriteGenerator.EnsureSprites();
             EnsureStudentPrefab();
+            NpcBuilder.EnsurePrefabs();
             AssetDatabase.Refresh();
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -102,6 +105,14 @@ namespace TheZjazd.ExamSupervisor.EditorTools
             Set(quest, "walletBehaviour", wallet);
             Set(quest, "classroomEntry", entry);
             Set(quest, "classroomExit", exit);
+            // The exam is started by the lecturer NPC (#13), not on Play.
+            SetBool(quest, "startOnPlay", false);
+
+            // Dialogue and the lecturer who offers the exam, standing right of the player's start, above the desks.
+            var progress = NpcBuilder.AddDialogueToScene(player);
+            var lecturer = NpcBuilder.PlaceNpc(NpcBuilder.LecturerPrefabPath, new Vector3(-3.5f, 6.9f, 0f)).GetComponent<LecturerNpc>();
+            Set(lecturer, "examQuest", quest);
+            Set(lecturer, "playerProgress", progress);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
@@ -202,6 +213,13 @@ namespace TheZjazd.ExamSupervisor.EditorTools
         {
             var so = new SerializedObject(target);
             so.FindProperty(field).floatValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void SetBool(Object target, string field, bool value)
+        {
+            var so = new SerializedObject(target);
+            so.FindProperty(field).boolValue = value;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
