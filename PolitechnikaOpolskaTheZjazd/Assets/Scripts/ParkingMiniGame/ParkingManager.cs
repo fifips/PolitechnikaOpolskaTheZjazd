@@ -18,7 +18,11 @@ public class ParkingManager : MonoBehaviour
     public IReadOnlyList<ParkingSpot> ParkingSpots => parkingSpots;
 
     [Header("Samochody")]
+
     public GameObject parkedCarPrefab;
+
+    [SerializeField]
+    private Sprite[] carSprites;
 
     private List<GameObject> spawnedCars = new List<GameObject>();
 
@@ -149,6 +153,24 @@ public class ParkingManager : MonoBehaviour
 
             GameObject car = Instantiate(parkedCarPrefab, position, rotation);
 
+            SpriteRenderer spriteRenderer = car.GetComponentInChildren<SpriteRenderer>();
+
+            // Losujemy wygląd samochodu
+            if (spriteRenderer != null && carSprites.Length > 0)
+            {
+                int randomIndex = Random.Range(0, carSprites.Length);
+                spriteRenderer.sprite = carSprites[randomIndex];
+
+                spriteRenderer.color = Color.white;
+                spriteRenderer.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
+
+                BoxCollider2D boxCollider = car.GetComponentInChildren<BoxCollider2D>();
+
+                if (boxCollider != null)
+                {
+                    boxCollider.size = spriteRenderer.sprite.bounds.size;
+                }
+            }
             spawnedCars.Add(car);
         }
     }

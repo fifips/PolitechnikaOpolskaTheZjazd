@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class CarControls : MonoBehaviour
 {
+    // Ustawiane przez ParkingTransition po zaparkowaniu.
+    public bool CanControl { get; set; } = true;
+
     [Header("Movement")]
     public float acceleration = 5f;
     public float maxSpeed = 8f;
@@ -22,6 +25,8 @@ public class CarControls : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!CanControl)
+            return;
         float moveInput = Input.GetAxisRaw("Vertical");
         float turnInput = Input.GetAxisRaw("Horizontal");
 

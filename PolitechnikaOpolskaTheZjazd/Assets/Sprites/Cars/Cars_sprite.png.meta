@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 045682b74662ec54bba2947dc8f5ecd0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4505373615589583019
+    second: Cars_sprite_0
+  - first:
+      213: 372879112251169541
+    second: Cars_sprite_1
+  - first:
+      213: -1153298406376047803
+    second: Cars_sprite_2
+  - first:
+      213: 5558080482461840618
+    second: Cars_sprite_3
+  - first:
+      213: 7383348340026724280
+    second: Cars_sprite_4
+  - first:
+      213: -3821537097949436579
+    second: Cars_sprite_5
+  - first:
+      213: -3055622876940164747
+    second: Cars_sprite_6
+  - first:
+      213: 8689273452994717088
+    second: Cars_sprite_7
+  - first:
+      213: 2698534743958154115
+    second: Cars_sprite_8
+  - first:
+      213: -5807753273095909744
+    second: Cars_sprite_9
+  - first:
+      213: -2989156326194818349
+    second: Cars_sprite_10
+  - first:
+      213: 5067341758905656926
+    second: Cars_sprite_11
+  - first:
+      213: 5323194847589373953
+    second: Cars_sprite_12
+  - first:
+      213: 8854075429381773257
+    second: Cars_sprite_13
+  - first:
+      213: 6884536990266763260
+    second: Cars_sprite_14
+  - first:
+      213: 5814657899356231312
+    second: Cars_sprite_15
+  - first:
+      213: -1861440041800952745
+    second: Cars_sprite_16
+  - first:
+      213: 3171486452538697973
+    second: Cars_sprite_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cars_sprite_0
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 716
+        width: 178
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba862a1de6d468e30800000000000000
+      internalID: 4505373615589583019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_1
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 714
+        width: 169
+        height: 294
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50bd4e5b39bbc2500800000000000000
+      internalID: 372879112251169541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_2
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 714
+        width: 180
+        height: 296
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b7ee7b539aeffe0800000000000000
+      internalID: -1153298406376047803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_3
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 711
+        width: 178
+        height: 299
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae47b2630c4422d40800000000000000
+      internalID: 5558080482461840618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_4
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 714
+        width: 180
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf4344523ce67660800000000000000
+      internalID: 7383348340026724280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_5
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 381
+        width: 181
+        height: 293
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d552fbcb14c27fac0800000000000000
+      internalID: -3821537097949436579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_6
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 374
+        width: 185
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571ac6cce2f3895d0800000000000000
+      internalID: -3055622876940164747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_7
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 374
+        width: 180
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a56bf1fa20869870800000000000000
+      internalID: 8689273452994717088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_8
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 374
+        width: 177
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38becab5d0f137520800000000000000
+      internalID: 2698534743958154115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_9
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 375
+        width: 182
+        height: 297
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e810e3b27b66fa0800000000000000
+      internalID: -5807753273095909744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_10
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 43
+        width: 182
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2db0798226486d0800000000000000
+      internalID: -2989156326194818349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_11
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 41
+        width: 173
+        height: 293
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5623175b70d25640800000000000000
+      internalID: 5067341758905656926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_12
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 42
+        width: 181
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10811c8a289cfd940800000000000000
+      internalID: 5323194847589373953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_13
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 42
+        width: 182
+        height: 299
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c790de21beffda70800000000000000
+      internalID: 8854075429381773257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cars_sprite_14
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 46
+        width: 180
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf723e3bae9ca8f50800000000000000
+      internalID: 6884536990266763260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6d602cb36a303c94a81bdbb7ec1b5ccd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":3.0},"gridSpriteSize":{"x":185.0,"y":300.0},"gridSpriteOffset":{"x":100.0,"y":10.0},"gridSpritePadding":{"x":105.0,"y":40.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      - key: SpriteEditor.SliceOnImport
+        value: False
+    nameFileIdTable:
+      Cars_sprite_0: 4505373615589583019
+      Cars_sprite_1: 372879112251169541
+      Cars_sprite_10: -2989156326194818349
+      Cars_sprite_11: 5067341758905656926
+      Cars_sprite_12: 5323194847589373953
+      Cars_sprite_13: 8854075429381773257
+      Cars_sprite_14: 6884536990266763260
+      Cars_sprite_2: -1153298406376047803
+      Cars_sprite_3: 5558080482461840618
+      Cars_sprite_4: 7383348340026724280
+      Cars_sprite_5: -3821537097949436579
+      Cars_sprite_6: -3055622876940164747
+      Cars_sprite_7: 8689273452994717088
+      Cars_sprite_8: 2698534743958154115
+      Cars_sprite_9: -5807753273095909744
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

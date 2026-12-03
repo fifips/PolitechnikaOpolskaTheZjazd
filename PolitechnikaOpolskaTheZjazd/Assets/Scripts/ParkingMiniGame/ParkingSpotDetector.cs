@@ -6,6 +6,7 @@ public class ParkingSpotDetector : MonoBehaviour
 {
     [Header("Parking")]
     [SerializeField] private ParkingManager parkingManager;
+    [SerializeField] private ParkingTransition parkingTransition;
 
     [Header("Warunki zatrzymania")]
     [SerializeField] private float maxParkingSpeed = 0.2f;
@@ -63,6 +64,8 @@ public class ParkingSpotDetector : MonoBehaviour
         {
             Score = bestScore;
             IsParked = true;
+
+            parkingTransition?.OnParkingCompleted();
 
             Debug.Log($"SUCCESS! Zaparkowano! Score: {Score:F2}/100");
         }
