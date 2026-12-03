@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ParkingTransition : MonoBehaviour
 {
-    [Header("Samochód")]
+    [Header("SamochÃ³d")]
     [SerializeField] private CarControls carControls;
     [SerializeField] private Rigidbody2D carRigidbody;
 
@@ -27,18 +27,18 @@ public class ParkingTransition : MonoBehaviour
 
         transitionCompleted = true;
 
-        // 1. Wy³¹czenie sterowania samochodem
+        // 1. WyÂ³Â¹czenie sterowania samochodem
         //carControls.StopImmediately();
         carControls.canControl = false;
 
-        // Zamro¿enie samochodu
+        // ZamroÂ¿enie samochodu
         carRigidbody.linearVelocity = Vector2.zero;
         carRigidbody.angularVelocity = 0f;
 
         carRigidbody.bodyType = RigidbodyType2D.Static;
 
-        // 2. Od³¹czenie gracza od samochodu,
-        // jeœli by³ jego dzieckiem
+        // 2. OdÂ³Â¹czenie gracza od samochodu,
+        // jeÅ“li byÂ³ jego dzieckiem
         player.transform.SetParent(null, true);
 
         // 3. Ustawienie gracza obok samochodu
@@ -51,20 +51,20 @@ public class ParkingTransition : MonoBehaviour
         player.SetActive(true);
 
         // 5. Wyzerowanie fizyki gracza
-        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+        Rigidbody2D playerRigidbody = player.GetComponent<Rigidbody2D>();
 
-        if (rb != null)
+        if (playerRigidbody != null)
         {
-            rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
+            playerRigidbody.linearVelocity = Vector2.zero;
+            playerRigidbody.angularVelocity = 0f;
         }
 
-        // 6. W³¹czenie sterowania postaci¹
+        // 6. WÂ³Â¹czenie sterowania postaciÂ¹
         playerControls.enabled = true;
 
         // 7. Przeniesienie kamery na gracza
         cameraFollow.target = player.transform;
 
-        Debug.Log("Prze³¹czono sterowanie na gracza.");
+        Debug.Log("PrzeÂ³Â¹czono sterowanie na gracza.");
     }
 }
