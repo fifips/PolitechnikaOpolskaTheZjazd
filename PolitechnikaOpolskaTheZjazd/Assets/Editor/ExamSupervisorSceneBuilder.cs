@@ -96,13 +96,11 @@ namespace TheZjazd.ExamSupervisor.EditorTools
             var ui = uiGo.AddComponent<ExamUI>();
 
             var questGo = new GameObject("ExamSupervisorQuest");
-            var wallet = questGo.AddComponent<MockEctsWallet>();
             var quest = questGo.AddComponent<ExamSupervisorQuest>();
             Set(quest, "classroom", layout);
             Set(quest, "ui", ui);
             Set(quest, "player", playerCtl);
             Set(quest, "ruler", rulerSwing);
-            Set(quest, "walletBehaviour", wallet);
             Set(quest, "classroomEntry", entry);
             Set(quest, "classroomExit", exit);
             // The exam is started by the lecturer NPC (#13), not on Play.

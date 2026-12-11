@@ -3,10 +3,9 @@ using UnityEngine.UI;
 
 namespace TheZjazd.ExamSupervisor
 {
-    /// <summary>Placeholder UI built in code: HUD, professor dialog, result panel.</summary>
+    /// <summary>Placeholder UI built in code: professor dialog and result panel. Time, ECTS and Pula are shown by the game HUD.</summary>
     public class ExamUI : MonoBehaviour
     {
-        Text _hud;
         Text _dialog;
         Text _result;
 
@@ -20,7 +19,6 @@ namespace TheZjazd.ExamSupervisor
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
 
-            _hud = MakeText(canvasGo.transform, "Hud", TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(20, -20), 28);
             _dialog = MakeText(canvasGo.transform, "Dialog", TextAnchor.LowerCenter, new Vector2(0.5f, 0), new Vector2(0, 40), 32, true);
             _result = MakeText(canvasGo.transform, "Result", TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, 36, true);
             _dialog.gameObject.SetActive(false);
@@ -44,8 +42,6 @@ namespace TheZjazd.ExamSupervisor
             if (backdrop) go.AddComponent<Outline>().effectColor = Color.black;
             return t;
         }
-
-        public void SetHud(string text) => _hud.text = text;
 
         public void ShowDialog(string text) { _dialog.text = text; _dialog.gameObject.SetActive(true); }
         public void HideDialog() => _dialog.gameObject.SetActive(false);
