@@ -1,11 +1,13 @@
 using System;
+using TheZjazd.Game;
 using UnityEngine;
 
 namespace TheZjazd.ExamSupervisor
 {
     /// <summary>
     /// Quest entry point. Integration: call <see cref="StartExam"/>; listen to <see cref="Finished"/>.
-    /// ECTS is paid out once, at the end, through <see cref="IEctsWallet"/>.
+    /// ECTS is paid out once, at the end, into the game's ECTS counter (<see cref="GameSession"/>).
+    /// While the exam runs, the HUD shows its countdown and the remaining pool (Pula).
     /// </summary>
     public class ExamSupervisorQuest : MonoBehaviour
     {
@@ -15,7 +17,6 @@ namespace TheZjazd.ExamSupervisor
         [SerializeField] PlayerControls player;
         [SerializeField] bool startOnPlay = true;
         [SerializeField] RulerSwing ruler;
-        [SerializeField] MockEctsWallet walletBehaviour;
         [SerializeField] Transform classroomEntry;
         [SerializeField] Transform classroomExit;
         [SerializeField] float interventionRange = 1.2f;
@@ -32,7 +33,8 @@ namespace TheZjazd.ExamSupervisor
         /// <summary>The summary was closed and the player can move again (e.g. the lecturer NPC comes back).</summary>
         public event Action ResultClosed;
         public bool IsRunning => _session != null && _session.State == ExamState.Running;
-        IEctsWallet Wallet => walletBehaviour;
+        static IEctsWallet Wallet => GameSession.Instance.Wallet;
+        static Hud Hud => GameSession.Instance.Hud;
 
         void OnEnable() { if (player != null) player.Interacted += OnPlayerInteracted; }
 
@@ -41,6 +43,9 @@ namespace TheZjazd.ExamSupervisor
             if (player != null) player.Interacted -= OnPlayerInteracted;
             // Don't leave the game frozen if the quest is removed while the summary is shown.
             if (_showingResult) Time.timeScale = _savedTimeScale;
+            // Don't leave the countdown stuck on the HUD, which outlives this scene.
+            // (When Play mode stops, the GameSession may already be gone.)
+            if (GameSession.Instance != null) Hud.HideTask();
         }
 
         void Start()
@@ -87,12 +92,11 @@ namespace TheZjazd.ExamSupervisor
 
         void Update()
         {
-            if (_showingResult) return;
+            if (_showingResult || !IsRunning) return;
 
-            if (_session == null) { RefreshHud(); return; }
-
-            if (IsRunning) _session.Tick(Time.deltaTime);
-            RefreshHud();
+            _session.Tick(Time.deltaTime);
+            // The tick may have just finished the exam; OnFinished has hidden the countdown then.
+            if (IsRunning) ShowCountdown();
         }
 
         // Hits the closest student the player is actually facing.
@@ -121,13 +125,14 @@ namespace TheZjazd.ExamSupervisor
         void OnFinished(ExamResult r)
         {
             Wallet.AddEcts(r.Ects);
+            Hud.HideTask();
             // The summary freezes the whole game; E still works because Update keeps running.
             _savedInputEnabled = player.InputEnabled;
             _savedTimeScale = Time.timeScale;
             player.InputEnabled = false;
             Time.timeScale = 0f;
             _showingResult = true;
-            ui.ShowResult($"Koniec egzaminu\nZdobyte ECTS: {r.Ects:0.0}\nPrzyłapani: {r.Caught}  Spóźnienia: {r.Missed}  Pomyłki: {r.WrongHits}\n\n[E] zamknij");
+            ui.ShowResult($"Koniec egzaminu\nZdobyte ECTS: {HudFormat.FormatNumber(r.Ects)}\nPrzyłapani: {r.Caught}  Spóźnienia: {r.Missed}  Pomyłki: {r.WrongHits}\n\n[E] zamknij");
             Finished?.Invoke(r);
         }
 
@@ -144,12 +149,10 @@ namespace TheZjazd.ExamSupervisor
             ResultClosed?.Invoke();
         }
 
-        void RefreshHud()
+        // Hourglass with the time left, and under it the faded ECTS badge with what is left of the pool.
+        void ShowCountdown()
         {
-            string text = $"ECTS: {Wallet.Total:0.0}";
-            if (_session != null && _session.State == ExamState.Running)
-                text += $"\nCzas: {_session.TimeRemaining:0}s   Pula: {_session.Pool.Current:0.0}";
-            ui.SetHud(text);
+            Hud.ShowTask(_session.TimeRemaining, Hud.EctsIcon, HudFormat.FormatNumber(_session.Pool.Current));
         }
     }
 }
