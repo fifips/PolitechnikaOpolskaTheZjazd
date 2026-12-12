@@ -8,8 +8,7 @@ public class FishingController : MonoBehaviour
         Ready,
         Charging,
         Casting,
-        Waiting,
-        Retrieving
+        Fishing
     }
 
     [Header("References")]
@@ -33,21 +32,14 @@ public class FishingController : MonoBehaviour
                 break;
 
             case FishingState.Casting:
-                if (!fishingHook.IsBusy)
+                if (!fishingHook.IsCasting)
                 {
-                    currentState = FishingState.Waiting;
+                    currentState = FishingState.Fishing;
                 }
                 break;
 
-            case FishingState.Waiting:
-                HandleRetrieving();
-                break;
-
-            case FishingState.Retrieving:
-                if (!fishingHook.IsBusy)
-                {
-                    currentState = FishingState.Ready;
-                }
+            case FishingState.Fishing:
+                HandleFishing();
                 break;
         }
     }
@@ -66,6 +58,7 @@ public class FishingController : MonoBehaviour
         if (Input.GetKey(KeyCode.Space))
         {
             chargeTimer += Time.deltaTime;
+
             chargeTimer = Mathf.Clamp(
                 chargeTimer,
                 0f,
@@ -99,12 +92,15 @@ public class FishingController : MonoBehaviour
         fishingHook.Cast(targetX, bounds.min.y);
     }
 
-    private void HandleRetrieving()
+    private void HandleFishing()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        fishingHook.SetRetrieving(
+            Input.GetKey(KeyCode.Space)
+        );
+
+        if (fishingHook.IsCycleComplete)
         {
-            currentState = FishingState.Retrieving;
-            fishingHook.Retrieve();
+            currentState = FishingState.Ready;
         }
     }
 }

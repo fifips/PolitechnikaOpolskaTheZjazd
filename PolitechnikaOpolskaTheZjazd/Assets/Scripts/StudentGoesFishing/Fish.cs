@@ -22,6 +22,8 @@ public class Fish : MonoBehaviour
     private BoxCollider2D waterBounds;
     private FishData fishData;
 
+    public FishData Data => fishData;
+
     private float minY;
     private float maxY;
 
